@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БАВИО — Кухонная мебель на заказ</title>
+<style>
+:root {
+  --brown: #6F4E37;
+  --brown-dark: #3D2B1F;
+  --brown-mid: #8B5E3C;
+  --beige: #E8D5B7;
+  --cream: #F7F1E8;
+  --sand: #D4C4A8;
+  --text: #2C1E12;
+  --muted: #7A6A5A;
+  --shadow: 0 10px 40px rgba(61,43,31,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--cream); color:var(--text); line-height:1.6; }
+a { text-decoration:none; color:inherit; cursor:pointer; }
+.container { max-width:1140px; margin:0 auto; padding:0 20px; }
+
+.header { background:var(--brown-dark); position:sticky; top:0; z-index:1000; box-shadow:0 4px 20px rgba(0,0,0,0.25); }
+.header-inner { display:flex; align-items:center; justify-content:space-between; height:70px; }
+.logo { font-size:1.7rem; font-weight:800; letter-spacing:3px; background:linear-gradient(90deg,#F5E6C8,#C4A574,#8B5E3C); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; cursor:pointer; }
+.nav { display:flex; gap:22px; }
+.nav a { color:rgba(255,255,255,0.85); font-weight:500; font-size:0.95rem; transition:color 0.2s; }
+.nav a:hover, .nav a.active { color:var(--beige); }
+.header-btn { background:linear-gradient(135deg,var(--brown-mid),var(--brown)); color:white; padding:10px 20px; border-radius:8px; font-weight:600; font-size:0.9rem; border:none; cursor:pointer; font-family:inherit; }
+.header-btn:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(139,94,60,0.45); }
+.mobile-btn { display:none; background:none; border:none; color:white; font-size:1.6rem; cursor:pointer; }
+.mobile-menu { display:none; background:var(--brown-dark); padding:12px 20px 20px; }
+.mobile-menu a { display:block; color:white; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.1); }
+.mobile-menu.show { display:block; }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:14px 28px; background:linear-gradient(135deg,var(--brown-mid),var(--brown-dark)); color:white; border:none; border-radius:10px; font-weight:600; font-size:1rem; cursor:pointer; transition:all 0.25s; font-family:inherit; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(61,43,31,0.35); }
+.btn-outline { background:transparent; border:2px solid var(--brown); color:var(--brown); }
+.btn-outline:hover { background:var(--brown); color:white; }
+.btn-lg { padding:16px 36px; font-size:1.05rem; }
+.btn-full { width:100%; }
+
+.page { display:none; }
+.page.active { display:block; }
+
+.hero { height:480px; background:linear-gradient(135deg,rgba(44,30,18,0.78),rgba(61,43,31,0.7)), url('https://images.unsplash.com/photo-1556911220-bff31c812dce?w=1600&q=80') center/cover no-repeat; display:flex; align-items:center; color:white; }
+.hero-content { max-width:600px; }
+.hero h1 { font-size:2.8rem; font-weight:800; line-height:1.2; margin-bottom:16px; }
+.hero p { font-size:1.15rem; opacity:0.9; margin-bottom:28px; }
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+
+.features { padding:60px 0; background:white; }
+.section-title { text-align:center; font-size:1.9rem; color:var(--brown-dark); margin-bottom:10px; }
+.section-sub { text-align:center; color:var(--muted); margin-bottom:40px; }
+.features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:24px; }
+.feature-card { text-align:center; padding:32px 20px; border-radius:16px; background:var(--cream); border:1px solid rgba(139,94,60,0.12); transition:transform 0.25s; }
+.feature-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+.feature-icon { width:58px; height:58px; margin:0 auto 14px; background:linear-gradient(135deg,var(--brown-mid),var(--brown)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+.feature-card h3 { color:var(--brown-dark); margin-bottom:8px; }
+.feature-card p { color:var(--muted); font-size:0.92rem; }
+
+.catalog-section { padding:60px 0; }
+.catalog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:24px; margin-bottom:32px; }
+.product-card { background:white; border-radius:16px; overflow:hidden; box-shadow:0 4px 24px rgba(61,43,31,0.08); border:1px solid rgba(139,94,60,0.1); transition:transform 0.25s; }
+.product-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+.product-img { height:200px; background-size:cover; background-position:center; position:relative; }
+.product-badge { position:absolute; top:12px; left:12px; background:var(--brown); color:white; padding:4px 12px; border-radius:20px; font-size:0.78rem; font-weight:600; }
+.product-body { padding:20px; }
+.product-body h3 { color:var(--brown-dark); font-size:1.15rem; margin-bottom:4px; }
+.product-meta { color:var(--muted); font-size:0.88rem; margin-bottom:12px; }
+.product-price { font-size:1.2rem; font-weight:700; color:var(--brown); margin-bottom:14px; }
+.product-body .btn { width:100%; padding:11px; font-size:0.95rem; }
+
+.calc-section { padding:60px 0; background:white; }
+.calc-box { max-width:700px; margin:0 auto; background:var(--cream); border-radius:20px; padding:36px; box-shadow:var(--shadow); border:1px solid rgba(139,94,60,0.15); }
+.calc-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+.calc-group label { display:block; font-weight:600; color:var(--brown-dark); margin-bottom:7px; font-size:0.92rem; }
+.calc-group input, .calc-group select { width:100%; padding:12px 14px; border:2px solid var(--sand); border-radius:10px; font-size:1rem; background:white; color:var(--text); }
+.calc-group input:focus, .calc-group select:focus { outline:none; border-color:var(--brown); }
+.calc-result { margin-top:24px; padding:22px; background:linear-gradient(135deg,var(--brown-dark),var(--brown)); border-radius:14px; color:white; text-align:center; }
+.calc-result .label { font-size:0.92rem; opacity:0.85; margin-bottom:6px; }
+.calc-result .price { font-size:2.3rem; font-weight:800; }
+.calc-result .note { font-size:0.85rem; opacity:0.75; margin-top:8px; }
+
+.auth-section { padding:60px 0; min-height:70vh; display:flex; align-items:center; }
+.auth-box { max-width:440px; margin:0 auto; background:white; padding:40px 36px; border-radius:20px; box-shadow:var(--shadow); border:1px solid rgba(139,94,60,0.12); width:100%; }
+.auth-box h2 { text-align:center; color:var(--brown-dark); margin-bottom:6px; font-size:1.6rem; }
+.auth-box .sub { text-align:center; color:var(--muted); margin-bottom:28px; font-size:0.95rem; }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-weight:600; color:var(--brown-dark); margin-bottom:6px; font-size:0.9rem; }
+.form-group input, .form-group select, .form-group textarea { width:100%; padding:12px 14px; border:2px solid var(--sand); border-radius:10px; font-size:1rem; background:#FAF7F2; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:none; border-color:var(--brown); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.auth-link { text-align:center; margin-top:20px; color:var(--muted); font-size:0.95rem; }
+.auth-link a { color:var(--brown); font-weight:600; }
+.checkbox-row { display:flex; align-items:flex-start; gap:10px; margin-bottom:20px; font-size:0.88rem; color:var(--muted); }
+.checkbox-row input { margin-top:3px; accent-color:var(--brown); width:18px; height:18px; flex-shrink:0; }
+
+.footer { background:var(--brown-dark); color:rgba(255,255,255,0.75); padding:36px 0 24px; text-align:center; font-size:0.9rem; }
+
+@media (max-width:768px) {
+  .nav, .header-btn { display:none; }
+  .mobile-btn { display:block; }
+  .hero { height:400px; }
+  .hero h1 { font-size:2rem; }
+  .calc-row, .form-row { grid-template-columns:1fr; }
+  .calc-box, .auth-box { padding:28px 20px; }
+}
+@media (min-width:769px) { .mobile-menu { display:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo" onclick="go('home')">БАВИО</div>
+    <nav class="nav">
+      <a onclick="go('home')" id="n-home" class="active">Главная</a>
+      <a onclick="go('catalog')" id="n-catalog">Каталог</a>
+      <a onclick="go('calc')" id="n-calc">Калькулятор</a>
+      <a onclick="go('register')" id="n-register">Регистрация</a>
+    </nav>
+    <button class="header-btn" onclick="go('register')">Войти / Регистрация</button>
+    <button class="mobile-btn" id="menuBtn">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a onclick="go('home');closeM()">Главная</a>
+    <a onclick="go('catalog');closeM()">Каталог</a>
+    <a onclick="go('calc');closeM()">Калькулятор</a>
+    <a onclick="go('register');closeM()">Регистрация</a>
+  </div>
+</header>
+
+<!-- ГЛАВНАЯ -->
+<div id="p-home" class="page active">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Кухни вашей мечты от БАВИО</h1>
+        <p>Индивидуальный дизайн, премиальные материалы и монтаж под ключ. Гарантия 5 лет.</p>
+        <div class="hero-btns">
+          <button class="btn btn-lg" onclick="go('catalog')">Смотреть каталог</button>
+          <button class="btn btn-lg" style="background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);" onclick="go('calc')">Рассчитать стоимость</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Почему выбирают БАВИО</h2>
+      <p class="section-sub">Более 12 лет создаём кухни, в которых хочется жить</p>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">✏️</div><h3>Свой дизайн</h3><p>Проект под ваш интерьер и размеры. 3D-визуализация бесплатно.</p></div>
+        <div class="feature-card"><div class="feature-icon">🪵</div><h3>Материалы</h3><p>МДФ, массив дуба, фурнитура Blum и Hettich.</p></div>
+        <div class="feature-card"><div class="feature-icon">🚚</div><h3>Под ключ</h3><p>Замер, изготовление, доставка и монтаж за 30–45 дней.</p></div>
+        <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Гарантия 5 лет</h3><p>Полная гарантия на мебель и фурнитуру.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="catalog-section">
+    <div class="container">
+      <h2 class="section-title">Популярные кухни</h2>
+      <p class="section-sub">Выберите стиль или закажите индивидуальный проект</p>
+      <div class="catalog-grid">
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=600&q=80')"><span class="product-badge">Хит</span></div>
+          <div class="product-body"><h3>Классика</h3><p class="product-meta">Массив · Патинирование</p><div class="product-price">от 185 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=600&q=80')"><span class="product-badge">Новинка</span></div>
+          <div class="product-body"><h3>Модерн</h3><p class="product-meta">МДФ · Матовые фасады</p><div class="product-price">от 210 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80')"></div>
+          <div class="product-body"><h3>Сканди</h3><p class="product-meta">Светлое дерево · Минимализм</p><div class="product-price">от 195 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+      </div>
+      <div style="text-align:center"><button class="btn btn-outline btn-lg" onclick="go('catalog')">Весь каталог</button></div>
+    </div>
+  </section>
+  <section style="padding:50px 0;background:linear-gradient(135deg,#3D2B1F,#6F4E37);color:white;text-align:center;">
+    <div class="container">
+      <h2 style="font-size:1.8rem;margin-bottom:10px;">Рассчитайте стоимость кухни</h2>
+      <p style="opacity:0.9;margin-bottom:24px;">Укажите размеры и материалы — получите цену за минуту</p>
+      <button class="btn btn-lg" style="background:white;color:#3D2B1F;" onclick="go('calc')">Открыть калькулятор</button>
+    </div>
+  </section>
+</div>
+
+<!-- КАТАЛОГ -->
+<div id="p-catalog" class="page">
+  <section class="catalog-section">
+    <div class="container">
+      <h2 class="section-title">Каталог кухонь</h2>
+      <p class="section-sub">6 готовых стилей — или закажите полностью свой проект</p>
+      <div class="catalog-grid">
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=600&q=80')"><span class="product-badge">Хит</span></div>
+          <div class="product-body"><h3>Классика</h3><p class="product-meta">Массив дуба · Патина · Фрезеровка</p><div class="product-price">от 185 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=600&q=80')"><span class="product-badge">Новинка</span></div>
+          <div class="product-body"><h3>Модерн</h3><p class="product-meta">МДФ · Матовые фасады · Скрытые ручки</p><div class="product-price">от 210 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80')"></div>
+          <div class="product-body"><h3>Сканди</h3><p class="product-meta">Светлое дерево · Открытые полки</p><div class="product-price">от 195 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80')"></div>
+          <div class="product-body"><h3>Лофт</h3><p class="product-meta">Металл · Бетон · Тёмное дерево</p><div class="product-price">от 230 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80')"></div>
+          <div class="product-body"><h3>Минимализм</h3><p class="product-meta">Гладкие фасады · Без ручек</p><div class="product-price">от 175 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80')"></div>
+          <div class="product-body"><h3>Прованс</h3><p class="product-meta">Светлая патина · Витрины</p><div class="product-price">от 200 000 ₽</div><button class="btn" onclick="go('register')">Заказать</button></div>
+        </div>
+      </div>
+      <div style="text-align:center"><button class="btn btn-outline btn-lg" onclick="go('calc')">Рассчитать свою кухню</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- КАЛЬКУЛЯТОР -->
+<div id="p-calc" class="page">
+  <section class="calc-section">
+    <div class="container">
+      <h2 class="section-title">Калькулятор стоимости кухни</h2>
+      <p class="section-sub">Укажите параметры — получите ориентировочную цену</p>
+      <div class="calc-box">
+        <div class="calc-row">
+          <div class="calc-group"><label>Длина кухни (метры)</label><input type="number" id="length" min="1" max="20" step="0.1" value="3.5"></div>
+          <div class="calc-group"><label>Высота потолков</label>
+            <select id="height"><option value="1">Стандарт (до 2.7 м)</option><option value="1.15">Высокие (2.7–3.2 м)</option><option value="1.3">Очень высокие (от 3.2 м)</option></select>
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-group"><label>Материал фасадов</label>
+            <select id="material"><option value="18000">ЛДСП (эконом)</option><option value="28000" selected>МДФ плёнка</option><option value="38000">МДФ эмаль</option><option value="52000">Массив дерева</option></select>
+          </div>
+          <div class="calc-group"><label>Фурнитура</label>
+            <select id="furniture"><option value="1">Стандарт</option><option value="1.25" selected>Blum / Hettich</option><option value="1.5">Премиум (с доводчиками)</option></select>
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-group"><label>Столешница</label>
+            <select id="countertop"><option value="0">Пластик (+0 ₽)</option><option value="25000" selected>Искусственный камень (+25 000 ₽)</option><option value="55000">Натуральный камень (+55 000 ₽)</option></select>
+          </div>
+          <div class="calc-group"><label>Дополнительно</label>
+            <select id="extra"><option value="0">Без опций</option><option value="15000">Подсветка (+15 000 ₽)</option><option value="28000">Остров (+28 000 ₽)</option><option value="40000">Подсветка + остров (+40 000 ₽)</option></select>
+          </div>
+        </div>
+        <button class="btn btn-lg btn-full" style="margin-top:8px;" onclick="calculate()">Рассчитать стоимость</button>
+        <div class="calc-result" id="result" style="display:none;">
+          <div class="label">Ориентировочная стоимость</div>
+          <div class="price" id="resultPrice">0 ₽</div>
+          <div class="note">Точная цена после бесплатного замера и 3D-проекта</div>
+          <button class="btn" style="margin-top:16px;background:white;color:#3D2B1F;" onclick="go('register')">Зарегистрироваться и заказать</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- РЕГИСТРАЦИЯ -->
+<div id="p-register" class="page">
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-box">
+        <h2 id="authTitle">Регистрация</h2>
+        <p class="sub" id="authSub">Создайте аккаунт, чтобы заказать кухню</p>
+        <form id="regForm" onsubmit="doRegister(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Имя *</label><input type="text" id="regName" required placeholder="Иван"></div>
+            <div class="form-group"><label>Фамилия *</label><input type="text" id="regLast" required placeholder="Петров"></div>
+          </div>
+          <div class="form-group"><label>Email *</label><input type="email" id="regEmail" required placeholder="name@mail.ru"></div>
+          <div class="form-group"><label>Телефон *</label><input type="tel" id="regPhone" required placeholder="+7 (999) 123-45-67"></div>
+          <div class="form-group"><label>Пароль *</label><input type="password" id="regPass" required minlength="6" placeholder="Минимум 6 символов"></div>
+          <div class="form-group"><label>Повторите пароль *</label><input type="password" id="regPass2" required placeholder="Повторите пароль"></div>
+          <div class="checkbox-row"><input type="checkbox" id="terms" required><label for="terms">Я согласен с условиями использования и политикой конфиденциальности</label></div>
+          <button type="submit" class="btn btn-lg btn-full">Зарегистрироваться</button>
+        </form>
+        <form id="loginForm" style="display:none;" onsubmit="doLogin(event)">
+          <div class="form-group"><label>Email *</label><input type="email" id="loginEmail" required placeholder="name@mail.ru"></div>
+          <div class="form-group"><label>Пароль *</label><input type="password" id="loginPass" required placeholder="••••••••"></div>
+          <button type="submit" class="btn btn-lg btn-full">Войти</button>
+        </form>
+        <p class="auth-link" id="authSwitch">Уже есть аккаунт? <a onclick="toggleAuth()">Войти</a></p>
+        <p class="auth-link"><a onclick="go('home')">← На главную</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="container"><p>© 2026 ООО «БАВИО» — Кухонная мебель · +7 (999) 123-45-67 · info@bavio.ru</p></div>
+</footer>
+
+<script>
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('p-' + id).classList.add('active');
+  document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+  const n = document.getElementById('n-' + id);
+  if (n) n.classList.add('active');
+  window.scrollTo(0, 0);
+  closeM();
+}
+function closeM() { document.getElementById('mobileMenu').classList.remove('show'); }
+document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('show');
+
+function calculate() {
+  const length = parseFloat(document.getElementById('length').value) || 0;
+  const height = parseFloat(document.getElementById('height').value);
+  const material = parseFloat(document.getElementById('material').value);
+  const furniture = parseFloat(document.getElementById('furniture').value);
+  const countertop = parseFloat(document.getElementById('countertop').value);
+  const extra = parseFloat(document.getElementById('extra').value);
+  if (length < 1) { alert('Укажите длину кухни (минимум 1 метр)'); return; }
+  let total = Math.round((length * material * height * furniture + countertop + extra) / 1000) * 1000;
+  document.getElementById('resultPrice').textContent = total.toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+let isLogin = false;
+function toggleAuth() {
+  isLogin = !isLogin;
+  document.getElementById('regForm').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+  document.getElementById('authTitle').textContent = isLogin ? 'Вход' : 'Регистрация';
+  document.getElementById('authSub').textContent = isLogin ? 'Войдите в личный кабинет БАВИО' : 'Создайте аккаунт, чтобы заказать кухню';
+  document.getElementById('authSwitch').innerHTML = isLogin
+    ? 'Нет аккаунта? <a onclick="toggleAuth()">Зарегистрироваться</a>'
+    : 'Уже есть аккаунт? <a onclick="toggleAuth()">Войти</a>';
+}
+
+function doRegister(e) {
+  e.preventDefault();
+  const pass = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+  if (pass !== pass2) { alert('Пароли не совпадают'); return; }
+  if (pass.length < 6) { alert('Пароль должен быть не менее 6 символов'); return; }
+  const name = document.getElementById('regName').value;
+  const email = document.getElementById('regEmail').value;
+  localStorage.setItem('bavio_user', JSON.stringify({ name, email }));
+  alert('Регистрация успешна!\nДобро пожаловать, ' + name + '!\n\nТеперь вы можете заказывать кухни.');
+  e.target.reset();
+  go('home');
+}
+
+function doLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value;
+  alert('Вход выполнен: ' + email + '\n\n(Демо-режим)');
+  go('home');
+}
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БАВИО — кухонная мебель | Пенза</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Roboto,sans-serif;background:#f9f4ef;color:#3e2c1b;line-height:1.5}
+:root{--brown-dark:#4b2e1a;--brown-medium:#7b4a2c;--brown-light:#b28b6f;--brown-soft:#e6d6c9;--cream:#fdf9f5;--accent:#a76f4b}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Шапка */
+header{background:var(--brown-dark);color:#f0e3d8;padding:18px 0;border-bottom:4px solid var(--brown-light);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.header-content{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{cursor:pointer}
+.logo h1{font-size:2rem;letter-spacing:2px;font-weight:600;color:#f7efe8}
+.logo span{font-size:.9rem;font-weight:300;color:var(--brown-soft);display:block;letter-spacing:1px}
+.header-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cart-badge,.auth-badge{background:var(--brown-medium);padding:10px 18px;border-radius:40px;font-size:.95rem;font-weight:500;display:flex;align-items:center;gap:10px;border:1px solid var(--brown-light);cursor:pointer;transition:.25s}
+.cart-badge:hover,.auth-badge:hover{background:#8f5a37;transform:translateY(-2px)}
+.cart-badge i,.auth-badge i{color:#f3d9c6;font-size:1.1rem}
+.cart-count{background:#ffd6b8;color:var(--brown-dark);font-weight:700;font-size:.8rem;padding:2px 8px;border-radius:10px;min-width:22px;text-align:center}
+
+/* Навигация */
+nav{background:#5d3e2a;padding:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.nav-links{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;list-style:none}
+.nav-links a{color:#f0dfd1;text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent;transition:.2s;font-size:1.05rem;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{border-bottom-color:#e6b28b;color:#fff}
+
+/* Хлебные крошки */
+.breadcrumbs{background:#ede0d4;padding:14px 0;border-bottom:1px solid #d8c2af;font-size:.95rem}
+.breadcrumbs ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.breadcrumbs li{display:flex;align-items:center;color:#7a5f4b}
+.breadcrumbs li:not(:last-child)::after{content:"\f105";font-family:"Font Awesome 6 Free";font-weight:900;margin-left:8px;color:#a98368;font-size:.85rem}
+.breadcrumbs a{color:#7b4a2c;text-decoration:none;font-weight:500;cursor:pointer}
+.breadcrumbs a:hover{color:var(--brown-dark);text-decoration:underline}
+.breadcrumbs .current{color:var(--brown-dark);font-weight:600}
+
+/* Кнопки */
+.btn{display:inline-block;background:var(--brown-medium);color:#fef7f2;padding:12px 32px;border-radius:30px;text-decoration:none;font-weight:600;border:1px solid #906b4f;transition:.3s;box-shadow:0 6px 12px rgba(100,60,30,.15);cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{background:#5a361f;transform:translateY(-2px);box-shadow:0 10px 16px rgba(80,45,20,.2)}
+.btn:active{transform:translateY(0)}
+.btn-sm{padding:8px 20px;font-size:.9rem}
+.btn-outline{background:transparent;color:var(--brown-medium);border:2px solid var(--brown-medium)}
+.btn-outline:hover{background:var(--brown-medium);color:#fff}
+.btn-danger{background:#b85c4a;border-color:#a04a3a}
+.btn-danger:hover{background:#963824}
+
+/* Страницы */
+.page{display:none;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-size:2rem;color:var(--brown-dark);text-align:center;margin-bottom:15px;font-weight:600}
+.section-subtitle{text-align:center;color:#7a5f4b;margin-bottom:48px;font-size:1.1rem}
+
+/* Главная */
+.hero{background:linear-gradient(145deg,#f3e7de 0%,#e2d0c0 100%);padding:50px 0 70px;border-bottom:1px solid #dbbfaa}
+.hero-grid{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.hero-text{flex:1 1 320px}
+.hero-text h2{font-size:2.3rem;color:var(--brown-dark);margin-bottom:20px;font-weight:600;line-height:1.2}
+.hero-text p{font-size:1.15rem;color:#4e3a2b;margin-bottom:28px}
+.hero-img{flex:1 1 320px;text-align:center}
+.hero-img img{max-width:100%;border-radius:24px;box-shadow:20px 20px 30px rgba(80,50,30,.15);border:4px solid #fff6ef}
+.features{padding:60px 0}
+.features-grid{display:flex;flex-wrap:wrap;gap:30px;justify-content:center}
+.feature-card{background:var(--cream);border-radius:24px;padding:30px 25px;flex:1 1 240px;max-width:280px;box-shadow:0 12px 24px rgba(110,70,40,.08);border:1px solid #e5d3c4;text-align:center;transition:.25s}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 20px 30px rgba(90,50,20,.12);border-color:var(--brown-light)}
+.feature-icon{background:#e1cebd;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:var(--brown-dark);font-size:1.8rem}
+.feature-card h3{color:var(--brown-dark);margin-bottom:12px;font-weight:600;font-size:1.2rem}
+.feature-card p{color:#5b4230;font-size:.95rem}
+
+/* Каталог */
+.catalog-section{padding:60px 0;background:#e8d9cd;border-top:1px solid #d6bfae;border-bottom:1px solid #d6bfae}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.filter-btn{background:var(--cream);border:2px solid #d8c2af;color:#7b4a2c;padding:8px 20px;border-radius:30px;cursor:pointer;font-weight:500;transition:.2s;font-family:inherit;font-size:.95rem}
+.filter-btn:hover,.filter-btn.active{background:var(--brown-medium);color:#fff;border-color:var(--brown-medium)}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.catalog-item{background:var(--cream);border-radius:20px;overflow:hidden;box-shadow:0 10px 20px rgba(70,40,20,.12);border:2px solid #fff3ea;transition:.3s;display:flex;flex-direction:column}
+.catalog-item:hover{transform:translateY(-6px);box-shadow:0 20px 30px rgba(70,40,20,.2)}
+.catalog-item img{width:100%;height:220px;object-fit:cover;display:block}
+.catalog-info{padding:20px;flex:1;display:flex;flex-direction:column}
+.catalog-info h3{color:var(--brown-dark);font-size:1.2rem;margin-bottom:8px;font-weight:600}
+.catalog-info p{color:#7a5f4b;font-size:.9rem;margin-bottom:14px;flex:1}
+.catalog-price{font-size:1.3rem;color:var(--brown-medium);font-weight:700;margin-bottom:14px}
+.catalog-price span{font-size:.85rem;color:#a98368;font-weight:400}
+.catalog-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Калькулятор */
+.calc-section{padding:60px 0}
+.calc-wrapper{background:var(--cream);border-radius:28px;padding:45px;box-shadow:0 16px 32px rgba(90,55,25,.1);border:1px solid #e5d3c4;max-width:900px;margin:0 auto}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-bottom:30px}
+.calc-field{display:flex;flex-direction:column}
+.calc-field label{color:var(--brown-dark);font-weight:500;margin-bottom:8px;font-size:.95rem}
+.calc-field select,.calc-field input{padding:12px 16px;border:1px solid #d8c2af;border-radius:12px;font-family:inherit;font-size:.95rem;color:#3e2c1b;background:#fdf9f5;transition:.2s}
+.calc-field select:focus,.calc-field input:focus{outline:none;border-color:var(--brown-medium);box-shadow:0 0 0 3px rgba(123,74,44,.12)}
+.calc-result{background:linear-gradient(135deg,#7b4a2c,#4b2e1a);color:#fef7f2;padding:30px;border-radius:20px;text-align:center;margin-top:10px}
+.calc-result .label{font-size:1rem;opacity:.9;margin-bottom:8px}
+.calc-result .sum{font-size:2.5rem;font-weight:700;letter-spacing:1px}
+.calc-result .hint{font-size:.85rem;opacity:.8;margin-top:10px}
+.calc-actions{text-align:center;margin-top:25px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Авторизация */
+.auth-section{padding:60px 0;background:linear-gradient(180deg,#f9f4ef 0%,#f2e6da 100%)}
+.auth-wrapper{max-width:480px;margin:0 auto;background:var(--cream);border-radius:28px;padding:45px;box-shadow:0 16px 32px rgba(90,55,25,.12);border:1px solid #e5d3c4}
+.auth-header{text-align:center;margin-bottom:30px}
+.auth-header .icon-badge{background:var(--brown-medium);color:#fef7f2;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 18px}
+.auth-header h2{color:var(--brown-dark);font-size:1.7rem;margin-bottom:8px}
+.auth-header p{color:#7a5f4b;font-size:.95rem}
+.auth-field{margin-bottom:18px}
+.auth-field label{display:block;margin-bottom:6px;color:var(--brown-dark);font-weight:500;font-size:.95rem}
+.auth-field input{width:100%;padding:12px 16px;border:1px solid #d8c2af;border-radius:12px;font-family:inherit;font-size:.95rem;color:#3e2c1b;background:#fdf9f5;transition:.2s}
+.auth-field input:focus{outline:none;border-color:var(--brown-medium);box-shadow:0 0 0 3px rgba(123,74,44,.12)}
+.auth-field .error{color:#b85c4a;font-size:.82rem;margin-top:4px;display:none}
+.auth-field.invalid input{border-color:#b85c4a}
+.auth-field.invalid .error{display:block}
+.auth-checkbox{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;font-size:.9rem;color:#5b4230}
+.auth-checkbox input{width:18px;height:18px;margin-top:2px;accent-color:var(--brown-medium);cursor:pointer}
+.auth-checkbox a{color:var(--brown-medium);font-weight:500;cursor:pointer;text-decoration:underline}
+.auth-wrapper .btn{width:100%;padding:14px;font-size:1rem;margin-bottom:16px}
+.auth-footer{text-align:center;font-size:.9rem;color:#7a5f4b}
+.auth-footer a{color:var(--brown-medium);font-weight:600;cursor:pointer;text-decoration:underline}
+
+/* Профиль */
+.user-panel{max-width:520px;margin:0 auto;background:var(--cream);border-radius:28px;padding:40px;border:1px solid #e5d3c4;box-shadow:0 16px 32px rgba(90,55,25,.12);text-align:center}
+.user-panel .avatar{width:80px;height:80px;border-radius:50%;background:var(--brown-medium);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 18px}
+.user-panel h2{color:var(--brown-dark);margin-bottom:8px}
+.user-panel p{color:#7a5f4b;margin-bottom:8px}
+.user-panel .orders{margin-top:24px;text-align:left}
+.user-panel .orders h3{color:var(--brown-dark);font-size:1.1rem;margin-bottom:12px}
+.order-item{background:#fdf5ef;border:1px solid #e5d3c4;border-radius:12px;padding:12px 16px;margin-bottom:10px;font-size:.9rem}
+.order-item b{color:var(--brown-medium)}
+
+/* Корзина */
+.cart-section{padding:60px 0}
+.cart-wrapper{max-width:800px;margin:0 auto;background:var(--cream);border-radius:28px;padding:40px;border:1px solid #e5d3c4;box-shadow:0 16px 32px rgba(90,55,25,.12)}
+.cart-item{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #ede0d4}
+.cart-item img{width:80px;height:80px;object-fit:cover;border-radius:12px;border:2px solid #fff3ea}
+.cart-item-info{flex:1}
+.cart-item-info h4{color:var(--brown-dark);margin-bottom:4px}
+.cart-item-info p{color:#7a5f4b;font-size:.9rem}
+.cart-total{text-align:right;font-size:1.4rem;font-weight:700;color:var(--brown-medium);margin-top:20px;padding-top:20px;border-top:2px dashed #d8c2af}
+.cart-empty{text-align:center;padding:40px 0;color:#7a5f4b}
+.cart-empty i{font-size:3rem;color:#b28b6f;margin-bottom:16px}
+
+/* Админка */
+.admin-section{padding:50px 0;background:linear-gradient(180deg,#f9f4ef 0%,#f2e6da 100%)}
+.admin-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;background:#ede0d4;padding:8px;border-radius:18px;border:1px solid #d8c2af}
+.admin-tab{background:transparent;border:none;padding:10px 20px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:500;color:#7a5f4b;transition:.2s;display:flex;align-items:center;gap:8px}
+.admin-tab:hover{background:#e1cebd}
+.admin-tab.active{background:var(--brown-medium);color:#fff}
+.admin-panel{display:none;animation:fadeIn .3s}
+.admin-panel.active{display:block}
+.admin-panel-title{color:var(--brown-dark);font-size:1.2rem;margin-bottom:18px;font-weight:600}
+.admin-table-wrap{overflow-x:auto;background:var(--cream);border-radius:18px;border:1px solid #e5d3c4;box-shadow:0 8px 20px rgba(90,55,25,.08)}
+.admin-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:700px}
+.admin-table th{background:#e1cebd;color:var(--brown-dark);padding:14px 12px;text-align:left;font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px}
+.admin-table td{padding:12px;border-bottom:1px solid #ede0d4;color:#5b4230}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover{background:#fdf5ef}
+.status-badge{padding:4px 10px;border-radius:10px;font-size:.78rem;font-weight:600;display:inline-block}
+.status-new{background:#e3edd8;color:#4d6b32}
+.status-work{background:#fff3d6;color:#a4762c}
+.status-done{background:#d6e8f0;color:#3a6b8a}
+.status-cancel{background:#f5dfda;color:#963824}
+.admin-btn-icon{background:transparent;border:1px solid #d8c2af;color:#7a5f4b;width:30px;height:30px;border-radius:8px;cursor:pointer;transition:.2s;margin-right:4px}
+.admin-btn-icon:hover{background:var(--brown-medium);color:#fff;border-color:var(--brown-medium)}
+.admin-btn-icon.danger:hover{background:#b85c4a;border-color:#b85c4a}
+.admin-form{background:var(--cream);border-radius:18px;border:1px solid #e5d3c4;padding:24px;margin-top:20px}
+.admin-form h4{color:var(--brown-dark);margin-bottom:14px;font-size:1.05rem}
+.admin-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.admin-form-grid input,.admin-form-grid select{padding:10px 14px;border:1px solid #d8c2af;border-radius:10px;font-family:inherit;font-size:.9rem;background:#fdf9f5;color:#3e2c1b}
+.admin-form-grid input:focus,.admin-form-grid select:focus{outline:none;border-color:var(--brown-medium)}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.admin-stat-card{background:var(--cream);border-radius:18px;padding:28px 20px;border:1px solid #e5d3c4;text-align:center;box-shadow:0 8px 20px rgba(90,55,25,.06)}
+.stat-num{font-size:2.2rem;font-weight:700;color:var(--brown-medium);line-height:1;margin-bottom:8px}
+.stat-label{color:#7a5f4b;font-size:.9rem}
+.admin-access-denied{text-align:center;padding:60px 20px;background:var(--cream);border-radius:24px;border:2px dashed #d8c2af}
+.admin-access-denied i{font-size:3rem;color:#b85c4a;margin-bottom:16px}
+.admin-access-denied h2{color:var(--brown-dark);margin-bottom:12px}
+.admin-access-denied p{color:#7a5f4b;margin-bottom:20px}
+
+/* Футер */
+footer{background:#2e1e12;color:#ccb6a4;padding:40px 0 25px;text-align:center;border-top:4px solid var(--brown-light)}
+footer .footer-info{display:flex;justify-content:center;flex-wrap:wrap;gap:40px;margin-bottom:25px;font-size:.95rem}
+footer i{margin-right:8px;color:#b28b6f}
+footer .footer-info span,footer .footer-info a{cursor:pointer;transition:.2s;color:#ccb6a4;text-decoration:none}
+footer .footer-info span:hover,footer .footer-info a:hover{color:#ffd6b8}
+.copyright{font-size:.85rem;opacity:.8;border-top:1px solid #4e3a2b;padding-top:18px;margin-top:10px}
+
+/* Тост */
+.toast{position:fixed;bottom:30px;right:30px;background:var(--brown-dark);color:#fef7f2;padding:16px 24px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);border-left:5px solid #e6b28b;font-weight:500;z-index:2000;opacity:0;transform:translateY(20px);transition:all .35s ease;max-width:320px;font-size:.95rem}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast i{color:#e6b28b;margin-right:10px}
+
+@media(max-width:700px){
+.header-content{flex-direction:column;text-align:center}
+.hero-text h2{font-size:1.8rem}
+.calc-wrapper,.auth-wrapper,.user-panel,.cart-wrapper{padding:28px 22px}
+.nav-links{gap:16px;font-size:.95rem}
+.breadcrumbs{font-size:.85rem}
+.calc-result .sum{font-size:2rem}
+.toast{right:15px;left:15px;bottom:15px;max-width:none}
+.cart-item{flex-wrap:wrap}
+.admin-header h2{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header>
+<div class="container header-content">
+<div class="logo" onclick="navigate('home')">
+<h1>БАВИО</h1>
+<span>кухонная мебель · Пенза</span>
+</div>
+<div class="header-actions">
+<div class="cart-badge" onclick="navigate('cart')">
+<i class="fas fa-shopping-cart"></i>
+<span>Корзина</span>
+<span class="cart-count" id="cartCount">0</span>
+</div>
+<div class="auth-badge" onclick="handleAuthClick()">
+<i class="fas fa-user-circle"></i>
+<span id="userStatus">Вход / Регистрация</span>
+</div>
+</div>
+</div>
+</header>
+
+<!-- НАВИГАЦИЯ -->
+<nav>
+<div class="container">
+<ul class="nav-links">
+<li><a class="nav-link active" data-page="home" onclick="navigate('home')">Главная</a></li>
+<li><a class="nav-link" data-page="catalog" onclick="navigate('catalog')">Каталог</a></li>
+<li><a class="nav-link" data-page="calculator" onclick="navigate('calculator')">Калькулятор</a></li>
+<li><a class="nav-link" data-page="register" onclick="navigate('register')">Регистрация</a></li>
+<li><a class="nav-link" data-page="admin" onclick="navigate('admin')">Админ</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- ХЛЕБНЫЕ КРОШКИ -->
+<div class="breadcrumbs">
+<div class="container">
+<ol id="breadcrumbs" aria-label="Хлебные крошки"></ol>
+</div>
+</div>
+
+<!-- ГЛАВНАЯ -->
+<section class="page active" id="page-home">
+<div class="hero">
+<div class="container hero-grid">
+<div class="hero-text">
+<h2>Кухонная мебель БАВИО — уют и качество в каждом доме</h2>
+<p>Проектируем и изготавливаем кухни под заказ в Пензе. Собственное производство, гарантия 5 лет, бесплатный замер и дизайн-проект.</p>
+<button class="btn" onclick="navigate('catalog')">Смотреть каталог</button>
+<button class="btn btn-outline" style="margin-left:12px" onclick="navigate('calculator')">Рассчитать стоимость</button>
+</div>
+<div class="hero-img">
+<img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1200&auto=format&fit=crop" alt="Кухня БАВИО">
+</div>
+</div>
+</div>
+<div class="features">
+<div class="container">
+<h2 class="section-title">Почему выбирают БАВИО</h2>
+<p class="section-subtitle">Более 500 реализованных кухонь в Пензе и области</p>
+<div class="features-grid">
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-ruler-combined"></i></div><h3>Бесплатный замер</h3><p>Выезд дизайнера и точные замеры помещения — бесплатно.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-medal"></i></div><h3>Гарантия 5 лет</h3><p>Официальная гарантия на корпуса, фасады и фурнитуру.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-truck"></i></div><h3>Доставка и сборка</h3><p>Собственная служба доставки и монтажа в Пензе.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fas fa-palette"></i></div><h3>Индивидуальный дизайн</h3><p>Подберём материалы, цвета и планировку под ваш интерьер.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section class="page" id="page-catalog">
+<div class="catalog-section">
+<div class="container">
+<h2 class="section-title" style="color:#3e2c1b;">Каталог кухонь</h2>
+<p class="section-subtitle" style="color:#6b4f3a;">Готовые решения и модульные кухни под заказ</p>
+<div class="filters">
+<button class="filter-btn active" onclick="filterCatalog('all',this)">Все</button>
+<button class="filter-btn" onclick="filterCatalog('classic',this)">Классика</button>
+<button class="filter-btn" onclick="filterCatalog('modern',this)">Современные</button>
+<button class="filter-btn" onclick="filterCatalog('loft',this)">Лофт</button>
+</div>
+<div class="catalog-grid" id="catalogGrid"></div>
+</div>
+</div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section class="page" id="page-calculator">
+<div class="calc-section">
+<div class="container">
+<h2 class="section-title">Калькулятор стоимости кухни</h2>
+<p class="section-subtitle">Рассчитайте предварительную стоимость вашей кухни за 1 минуту</p>
+<div class="calc-wrapper">
+<div class="calc-grid">
+<div class="calc-field"><label for="calcLength">Длина кухни (м)</label><input type="number" id="calcLength" min="1" max="10" step="0.1" value="3" oninput="updateCalc()"></div>
+<div class="calc-field"><label for="calcType">Тип кухни</label><select id="calcType" onchange="updateCalc()"><option value="1">Прямая (коэффициент 1.0)</option><option value="1.15">Угловая (коэффициент 1.15)</option><option value="1.35">П-образная (коэффициент 1.35)</option></select></div>
+<div class="calc-field"><label for="calcMaterial">Материал фасадов</label><select id="calcMaterial" onchange="updateCalc()"><option value="1">ЛДСП (базовый)</option><option value="1.4">МДФ с эмалью</option><option value="1.8">Натуральный дуб</option><option value="2.2">Массив ореха</option></select></div>
+<div class="calc-field"><label for="calcTech">Встроенная техника</label><select id="calcTech" onchange="updateCalc()"><option value="0">Без техники</option><option value="35000">Базовая (плита, вытяжка)</option><option value="75000">Полная (плюс посудомойка, холодильник)</option><option value="120000">Премиум-комплект</option></select></div>
+</div>
+<div class="calc-result"><div class="label">Предварительная стоимость</div><div class="sum" id="calcSum">0 ₽</div><div class="hint">Точная цена — после бесплатного замера</div></div>
+<div class="calc-actions"><button class="btn" onclick="submitCalc()">Заказать замер</button><button class="btn btn-outline" onclick="navigate('catalog')">В каталог</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- РЕГИСТРАЦИЯ -->
+<section class="page" id="page-register">
+<div class="auth-section">
+<div class="container">
+<div class="auth-wrapper">
+<div class="auth-header">
+<div class="icon-badge"><i class="fas fa-user-plus"></i></div>
+<h2>Регистрация</h2>
+<p>Создайте личный кабинет, чтобы отслеживать заказы и получать скидки</p>
+</div>
+<form id="registerForm" onsubmit="handleRegister(event)" novalidate>
+<div class="auth-field" id="fieldName"><label for="regName">Имя</label><input type="text" id="regName" placeholder="Иван" autocomplete="name"><div class="error">Введите имя (минимум 2 символа)</div></div>
+<div class="auth-field" id="fieldEmail"><label for="regEmail">Email</label><input type="email" id="regEmail" placeholder="ivan@example.com" autocomplete="email"><div class="error">Введите корректный email</div></div>
+<div class="auth-field" id="fieldPhone"><label for="regPhone">Телефон</label><input type="tel" id="regPhone" placeholder="+7 (___) ___-__-__" autocomplete="tel"><div class="error">Введите телефон в формате +7XXXXXXXXXX</div></div>
+<div class="auth-field" id="fieldPassword"><label for="regPassword">Пароль</label><input type="password" id="regPassword" placeholder="Минимум 6 символов" autocomplete="new-password"><div class="error">Пароль должен содержать минимум 6 символов</div></div>
+<div class="auth-field" id="fieldConfirm"><label for="regConfirm">Повторите пароль</label><input type="password" id="regConfirm" placeholder="Повторите пароль" autocomplete="new-password"><div class="error">Пароли не совпадают</div></div>
+<label class="auth-checkbox"><input type="checkbox" id="regAgree"><span>Я согласен с <a onclick="showToast('Политика конфиденциальности БАВИО')">политикой конфиденциальности</a> и обработкой персональных данных</span></label>
+<button type="submit" class="btn">Зарегистрироваться</button>
+<div class="auth-footer">Уже есть аккаунт? <a onclick="navigate('login')">Войти</a></div>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ВХОД -->
+<section class="page" id="page-login">
+<div class="auth-section">
+<div class="container">
+<div class="auth-wrapper">
+<div class="auth-header">
+<div class="icon-badge"><i class="fas fa-sign-in-alt"></i></div>
+<h2>Вход</h2>
+<p>Войдите в личный кабинет Б
